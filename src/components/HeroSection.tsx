@@ -182,18 +182,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             transition={{ duration: 0.45, delay: 0.1 }}
             className="lg:col-span-5 flex"
           >
-            <div className="relative w-full min-h-[340px] lg:h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182B] overflow-hidden flex flex-col justify-between p-6 sm:p-8">
+            <div className="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto min-h-[340px] sm:min-h-[420px] lg:h-full rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#11182B] overflow-hidden flex flex-col justify-between p-5 sm:p-6 shadow-xl shadow-slate-900/10 dark:shadow-[#040712]/60 ring-1 ring-inset ring-slate-900/5 dark:ring-white/10">
               {hasPortrait ? (
                 <>
                   <img
                     src={siteConfig.portraitImageUrl}
                     alt={`${siteConfig.fullName} — ${siteConfig.roleTitle}`}
+                    width={1254}
+                    height={1254}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     onError={() => setPortraitFailed(true)}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover object-[center_12%] transition-transform duration-700 hover:scale-[1.02]"
                   />
-                  <div className="relative z-10 mt-auto rounded-xl bg-slate-950/75 backdrop-blur-md p-4 border border-white/10 text-white">
-                    <p className="font-display font-semibold text-base">{siteConfig.fullName}</p>
+                  {/* Subtle lighting and bottom contrast scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1020]/90 via-[#0B1020]/20 to-transparent"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15"
+                  />
+                  <div className="relative z-10 flex items-center justify-between text-[11px] font-medium text-white/85">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1020]/65 backdrop-blur-md border border-white/15">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39C6D8]" aria-hidden="true" />
+                      SEO Team Lead
+                    </span>
+                  </div>
+                  <div className="relative z-10 mt-auto rounded-xl bg-[#0B1020]/80 backdrop-blur-md px-4 py-3.5 border border-white/15 text-white shadow-lg">
+                    <p className="font-display font-semibold text-base tracking-tight">
+                      {siteConfig.fullName}
+                    </p>
                     <p className="text-xs text-slate-300 mt-0.5">{siteConfig.location}</p>
                   </div>
                 </>

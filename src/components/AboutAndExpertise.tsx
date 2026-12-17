@@ -11,6 +11,7 @@ import {
 import {
   aboutData,
   expertisePillarsData,
+  siteConfig,
   toolsDashboardData,
 } from '../data/portfolioData';
 import type { ProjectCategory } from '../types/portfolio';
@@ -25,6 +26,7 @@ export const AboutAndExpertise: React.FC<AboutAndExpertiseProps> = ({
   const [activeToolCategory, setActiveToolCategory] = useState<string>(
     toolsDashboardData[0].id
   );
+  const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
 
   const selectedToolGroup =
     toolsDashboardData.find((g) => g.id === activeToolCategory) ?? toolsDashboardData[0];
@@ -44,13 +46,45 @@ export const AboutAndExpertise: React.FC<AboutAndExpertiseProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#4D7CFE]">
-                01. About Fakhar Hafeez
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 dark:text-[#F8FAFC] text-balance">
-                {aboutData.heading}
-              </h2>
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-4">
+                <p className="text-xs font-semibold tracking-wider uppercase text-[#4D7CFE]">
+                  01. About Fakhar Hafeez
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 dark:text-[#F8FAFC] text-balance">
+                  {aboutData.heading}
+                </h2>
+              </div>
+
+              {siteConfig.portraitImageUrl && !aboutPortraitFailed && (
+                <figure className="relative w-full max-w-[340px] sm:max-w-[360px] lg:max-w-[380px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182B] p-2.5 shadow-lg shadow-slate-900/5 dark:shadow-[#040712]/50">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#0B1020]">
+                    <img
+                      src={siteConfig.portraitImageUrl}
+                      alt={`${siteConfig.fullName}, BS Software Engineering graduate and SEO Team Lead`}
+                      width={1254}
+                      height={1254}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setAboutPortraitFailed(true)}
+                      className="w-full h-full object-cover object-[center_12%]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1020]/70 via-transparent to-transparent"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 px-1.5 pb-1 flex items-center justify-between gap-3 text-xs">
+                    <span className="font-display font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                      {siteConfig.fullName}
+                    </span>
+                    <span className="font-mono-tabular text-[11px] text-[#4D7CFE] dark:text-[#39C6D8]">
+                      BS SE (MUST) · SEO Lead
+                    </span>
+                  </figcaption>
+                </figure>
+              )}
             </div>
 
             <div className="lg:col-span-7 space-y-5">

@@ -35,8 +35,8 @@ export const siteConfig: SiteConfig = {
   // Linked directly to the uploaded CV asset in public/assets/aistudio/
   cvPdfPath: '/assets/aistudio/fakhar_hafeez__SEO_Team_Lead__4835840d.pdf',
   cvFileName: 'Fakhar_Hafeez_SEO_Team_Lead_CV.pdf',
-  // Replace with your real portrait path (e.g., '/assets/images/fakhar-portrait.jpg')
-  portraitImageUrl: '',
+  // Official professional portrait stored in public/assets/images/
+  portraitImageUrl: '/assets/images/fakhar-profile.jpg',
   availabilityStatus: {
     showIndicator: false, // Set to true once availability for new roles/projects is confirmed
     label: 'Availability pending confirmation',
