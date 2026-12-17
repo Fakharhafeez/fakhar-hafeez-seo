@@ -9,18 +9,49 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { CaseStudy } from '../types/portfolio';
+import type { LightboxItem } from './LightboxModal';
+import { DevelopmentCaseStudyView } from './DevelopmentCaseStudyView';
+import { SeoGrowthCaseStudyView } from './SeoGrowthCaseStudyView';
 
 interface CaseStudyPageProps {
   caseStudy: CaseStudy;
   onBack: () => void;
   onNavigateContact: () => void;
+  onOpenCaseStudy?: (slug: string) => void;
+  onOpenLightbox?: (items: LightboxItem[], startIndex: number) => void;
 }
 
 export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
   caseStudy,
   onBack,
   onNavigateContact,
+  onOpenCaseStudy,
+  onOpenLightbox,
 }) => {
+  if (caseStudy.variant === 'development' && caseStudy.developmentDetails) {
+    return (
+      <DevelopmentCaseStudyView
+        caseStudy={caseStudy}
+        onBack={onBack}
+        onNavigateContact={onNavigateContact}
+        onOpenCaseStudy={onOpenCaseStudy ?? (() => {})}
+        onOpenLightbox={onOpenLightbox ?? (() => {})}
+      />
+    );
+  }
+
+  if (caseStudy.variant === 'seo-growth' && caseStudy.seoGrowthDetails) {
+    return (
+      <SeoGrowthCaseStudyView
+        caseStudy={caseStudy}
+        onBack={onBack}
+        onNavigateContact={onNavigateContact}
+        onOpenCaseStudy={onOpenCaseStudy ?? (() => {})}
+        onOpenLightbox={onOpenLightbox ?? (() => {})}
+      />
+    );
+  }
+
   return (
     <main className="py-12 sm:py-16 min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">

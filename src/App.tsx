@@ -73,23 +73,35 @@ export default function App() {
   const isKnownRoute =
     VALID_BASE_PATHS.has(currentPath) || Boolean(caseStudyMatch);
 
-  // Dynamic SEO title & canonical updates per route
+  // Dynamic SEO title, meta description & canonical updates per route
   useEffect(() => {
     const canonicalEl = document.querySelector('link[rel="canonical"]');
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    const defaultDescription =
+      'Portfolio of Fakhar Hafeez — SEO Team Lead, Web Development Professional, and Digital Marketing Specialist focused on organic growth, technical SEO, and AEO/GEO.';
     const origin = window.location.origin || siteConfig.canonicalBaseUrl;
 
     if (caseStudyMatch) {
-      document.title = `${caseStudyMatch.clientOrCompany} Case Study — ${siteConfig.fullName}`;
+      document.title = `${caseStudyMatch.clientOrCompany} — ${caseStudyMatch.title} | ${siteConfig.fullName}`;
+      if (metaDescEl) {
+        metaDescEl.setAttribute('content', caseStudyMatch.overview);
+      }
       if (canonicalEl) {
         canonicalEl.setAttribute('href', `${origin}/case-studies/${caseStudyMatch.slug}`);
       }
     } else if (!isKnownRoute) {
       document.title = `Page Not Found (404) — ${siteConfig.fullName}`;
+      if (metaDescEl) {
+        metaDescEl.setAttribute('content', defaultDescription);
+      }
       if (canonicalEl) {
         canonicalEl.setAttribute('href', `${origin}/404`);
       }
     } else {
       document.title = `${siteConfig.fullName} — SEO Strategist, Web Developer & Digital Marketer`;
+      if (metaDescEl) {
+        metaDescEl.setAttribute('content', defaultDescription);
+      }
       if (canonicalEl) {
         canonicalEl.setAttribute('href', `${origin}${currentPath === '/' ? '/' : currentPath}`);
       }
@@ -167,6 +179,8 @@ export default function App() {
           caseStudy={caseStudyMatch}
           onBack={() => handleNavigate('/', 'case-studies')}
           onNavigateContact={() => handleNavigate('/', 'contact')}
+          onOpenCaseStudy={handleOpenCaseStudy}
+          onOpenLightbox={handleOpenLightbox}
         />
       ) : !isKnownRoute ? (
         <NotFoundPage

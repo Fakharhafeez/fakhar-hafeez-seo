@@ -351,6 +351,55 @@ export const experienceData: ExperienceItem[] = [
 
 export const projectsData: PortfolioProject[] = [
   {
+    id: 'proj-usa-rcm',
+    slug: 'usa-rcm-solutions',
+    companyName: 'USA RCM Solutions',
+    websiteUrl: 'https://usarcmsolutions.com/',
+    screenshotUrl: '', // Replace with captured homepage desktop screenshot when available
+    mobileScreenshotUrl: '',
+    industry: 'Healthcare / Medical Billing / Revenue Cycle Management (RCM)',
+    categoryLabel: 'Healthcare | Website Development | SEO',
+    role: 'Website Development & Foundational SEO Optimization',
+    period: 'Freelance Client Engagement',
+    categories: ['Healthcare / RCM', 'Website Development', 'SEO Projects'],
+    summary:
+      'Website development and foundational SEO optimization for a healthcare-focused Revenue Cycle Management business.',
+    workPerformed: [
+      'Website development and structured digital presence for healthcare RCM services',
+      'Service, medical billing, credentialing, and specialty page architecture',
+      'Foundational technical, on-page, and search-visibility SEO setup',
+    ],
+    seoContributions: [
+      'Google Search Console tracking setup and ongoing performance monitoring',
+      'Technical SEO review (crawlability, indexability, sitemap, robots.txt, canonicals)',
+      'Commercial RCM, medical billing, credentialing, and specialty keyword research',
+      'On-page optimization, heading hierarchy, and service-to-blog internal linking',
+    ],
+    developmentContributions: [
+      'Homepage, navigation, service hubs, specialty pages, and responsive layout structure',
+      'Clear conversion pathways (Book Appointment, Explore Services, Get a Free Audit)',
+      'WordPress & Elementor page assembly with Rank Math SEO foundation (editable)',
+    ],
+    marketingContributions: [
+      'Healthcare provider trust positioning and service clarity across core RCM offerings',
+    ],
+    verifiedResults:
+      'GSC custom snapshot (Mar 16, 2026 – Dec 2026): 495 clicks, 343K impressions, 0.1% avg CTR, 15.1 avg position (latest verified GSC report).',
+    caseStudySlug: 'usa-rcm-solutions-web-development',
+    caseStudies: [
+      {
+        label: 'Explore Development Case Study',
+        slug: 'usa-rcm-solutions-web-development',
+        tone: 'blue',
+      },
+      {
+        label: 'Explore SEO Case Study',
+        slug: 'usa-rcm-solutions-seo-growth',
+        tone: 'violet',
+      },
+    ],
+  },
+  {
     id: 'proj-star-billing',
     slug: 'star-billing-solutions',
     companyName: 'Star Billing Solutions',
@@ -785,6 +834,639 @@ export const caseStudiesData: CaseStudy[] = [
     keyLearnings: [
       'Standardized technical checklists paired with specialty-specific patient language allow multi-site SEO to scale without losing quality.',
     ],
+  },
+  {
+    id: 'cs-usa-rcm-dev',
+    slug: 'usa-rcm-solutions-web-development',
+    variant: 'development',
+    title: 'Building a Professional Digital Presence for a Healthcare RCM Business',
+    subtitle: 'Structured website development, service architecture, and provider-focused UX for USA RCM Solutions.',
+    clientOrCompany: 'USA RCM Solutions',
+    websiteUrl: 'https://usarcmsolutions.com/',
+    industry: 'Healthcare / Medical Billing / Revenue Cycle Management (RCM)',
+    role: 'Website Development & Foundational SEO Optimization',
+    timeframe: 'Freelance Engagement (Editable Dates)',
+    relatedCaseStudySlug: 'usa-rcm-solutions-seo-growth',
+    relatedCaseStudyLabel: 'Explore SEO Case Study',
+    overview:
+      'A healthcare-focused RCM company needs a professional digital presence that communicates its services clearly, builds trust, and makes it easier for healthcare providers to explore its solutions. My contribution involved website development and establishing a structured digital experience for USA RCM Solutions.',
+    businessChallenge:
+      'Healthcare practices evaluating outsourced medical billing and Revenue Cycle Management partners look for immediate operational credibility, clear service scope (billing, coding, credentialing, AR, denial management), and frictionless consultation pathways.',
+    initialWebsiteCondition:
+      'Required a cohesive, provider-oriented website structure separating core RCM services, specialty coverage, educational resources, and conversion touchpoints.',
+    researchAndAnalysis:
+      'Reviewed healthcare RCM buyer expectations and aligned information architecture around primary decision journeys: exploring specific RCM services, verifying medical specialty coverage, and requesting a consultation or audit.',
+    seoStrategy:
+      'Built an SEO-conscious website foundation from the ground up with dedicated service URLs, clean heading hierarchy, crawlable navigation, and Rank Math technical baseline readiness.',
+    technicalImprovements: [
+      'Dedicated URL structure for each core RCM service and healthcare specialty hub',
+      'Clean heading hierarchy and responsive layout alignment across desktop, tablet, and mobile',
+      'Search-friendly internal linking connecting navigation, homepage service cards, and contact CTAs',
+    ],
+    contentStrategy: [
+      'Organized service copy around healthcare provider pain points: billing accuracy, credentialing speed, AR recovery, and denial reduction',
+      'Separated core service hubs, specialty overview pages, About Us, Blogs, and legal/compliance pages',
+    ],
+    keywordStrategy: [
+      'Dedicated landing-page alignment for Medical Billing & Coding, Credentialing, AR Management, Denial Management, and Virtual Medical Scribe services',
+    ],
+    implementation: [
+      'Structured homepage, navigation menus, service pages, specialty hub, and contact conversion touchpoints',
+      'Configured responsive layouts and foundational on-page metadata structure',
+    ],
+    measurableResults: {
+      verifiedSummary:
+        'Delivered a live, multi-page healthcare RCM website (usarcmsolutions.com) with dedicated service, specialty, blog, and consultation pathways.',
+      analyticsPlaceholders: [
+        {
+          id: 'rcm-dev-live',
+          label: 'Live Website Deployment',
+          metricKey: 'https://usarcmsolutions.com/',
+          statusNote: 'Live multi-page healthcare RCM presence; visual capture slots below ready for published screenshots.',
+        },
+        {
+          id: 'rcm-dev-seo-link',
+          label: 'Companion SEO Case Study',
+          metricKey: '495 Clicks · 343K Impressions (GSC)',
+          statusNote: 'See the companion SEO & Organic Search Growth case study for Google Search Console evidence.',
+        },
+      ],
+    },
+    supportingEvidenceNote:
+      'Visual showcase slots below include live destination links and polished placeholder frames ready for verified desktop and mobile screenshots—no synthetic mockups are presented as live captures.',
+    keyLearnings: [
+      'Separating Medical Billing, Credentialing, AR, and Denial Management into dedicated pages improves both provider clarity and search-intent targeting.',
+      'Consistent conversion touchpoints ("Book Appointment", "Get a Free Audit", "Explore Services") reduce friction across long B2B healthcare service pages.',
+    ],
+    developmentDetails: {
+      technologiesNote:
+        'Listed below are the CMS/platform components observed on the live site alongside my confirmed website development and foundational SEO contributions. Update or expand in portfolioData.ts to reflect any additional tools used.',
+      confirmedStack: [
+        {
+          name: 'WordPress CMS',
+          role: 'Content Management & Page Architecture',
+          confirmedScope: 'Observed live site platform supporting service, specialty, blog, and compliance pages (editable).',
+        },
+        {
+          name: 'Elementor',
+          role: 'Responsive Page Layout & Visual Assembly',
+          confirmedScope: 'Observed page-builder layer used for structured sections, service grids, and CTA blocks (editable).',
+        },
+        {
+          name: 'Rank Math SEO',
+          role: 'Foundational On-Page & Technical SEO',
+          confirmedScope: 'Observed SEO configuration layer for metadata, sitemap, and indexing controls (editable).',
+        },
+        {
+          name: 'HTML / CSS / Responsive Structure',
+          role: 'Semantic Hierarchy & Cross-Device Layout',
+          confirmedScope: 'Structured heading hierarchy, responsive spacing, and clean navigation flow across desktop and mobile.',
+        },
+      ],
+      sections: [
+        {
+          id: 'dev-01-overview',
+          index: '01',
+          title: 'Project Overview',
+          summary:
+            'Established a structured digital presence for USA RCM Solutions, an outsourced healthcare Revenue Cycle Management provider serving medical practices.',
+          highlights: [
+            'Live domain: https://usarcmsolutions.com/',
+            'Combined website development with foundational SEO readiness',
+            'Designed to help healthcare providers evaluate services and book consultations quickly',
+          ],
+        },
+        {
+          id: 'dev-02-requirements',
+          index: '02',
+          title: 'Business Requirements',
+          summary:
+            'Healthcare decision-makers require clarity on RCM capabilities, regulatory trustworthiness, and accessible inquiry channels before engaging a billing partner.',
+          highlights: [
+            'Clear presentation of core billing, coding, credentialing, AR, and denial workflows',
+            'Trust-oriented corporate structure including About Us and policy pages',
+            'Lead-capture pathways tailored to practice managers and physicians',
+          ],
+        },
+        {
+          id: 'dev-03-architecture',
+          index: '03',
+          title: 'Website Architecture',
+          summary:
+            'Organized the website into logical functional hubs so visitors and search crawlers can navigate directly from high-level overviews to specialized service pages.',
+          highlights: [
+            'Core hubs: Home (/), About Us (/about-us/), Services (/services/), Specialities (/specialities/), Blogs (/blogs/), Contact Us (/contact-us/)',
+            'Dedicated service endpoints for Medical Billing & Coding, Credentialing, Accounts Receivable, Denial Management, Virtual Medical Scribe, and Healthcare Marketing',
+            'Compliance & trust pages: Privacy Policy, Terms & Conditions, and Refund Policy',
+          ],
+        },
+        {
+          id: 'dev-04-homepage',
+          index: '04',
+          title: 'Homepage Development',
+          summary:
+            'Built the homepage as a clear entry point summarizing USA RCM Solutions’ value proposition, core RCM service pillars, and immediate next-step CTAs.',
+          highlights: [
+            'Above-the-fold healthcare RCM positioning with "Explore Services" and consultation triggers',
+            'Structured overview blocks linking directly to individual service pages',
+            'Balanced scannable layout suited for busy healthcare administrators',
+          ],
+        },
+        {
+          id: 'dev-05-navigation',
+          index: '05',
+          title: 'Navigation and User Experience',
+          summary:
+            'Designed straightforward top-level navigation so visitors can reach Services, Specialities, Blogs, and Contact pages within one click.',
+          highlights: [
+            'Direct service grouping under Services for fast discovery',
+            'Clear separation between clinical/billing services and educational blog content',
+            'Consistent header/footer pathways supporting both user flow and crawl depth',
+          ],
+        },
+        {
+          id: 'dev-06-services',
+          index: '06',
+          title: 'Service Page Structure',
+          summary:
+            'Structured dedicated pages for each core RCM offering rather than burying services inside a single generic page.',
+          highlights: [
+            'Medical Billing & Coding (/medical-billing-coding/)',
+            'Medical Credentialing & Provider Enrollment (/medical-credentialling-service/)',
+            'Accounts Receivable Management (/accounts-receivable-services/) & Denial Management (/denial-management-services/)',
+            'Virtual Medical Scribe / Assistant (/virtual-medical-scribe/) & Healthcare Marketing (/healthcare-marketing-services/)',
+          ],
+        },
+        {
+          id: 'dev-07-specialties',
+          index: '07',
+          title: 'Healthcare Specialty Pages',
+          summary:
+            'Created a dedicated Specialties hub (/specialities/) to communicate multi-specialty billing familiarity and support specialty-intent search queries.',
+          highlights: [
+            'Positions RCM workflows across diverse medical practice requirements',
+            'Provides a scalable foundation for expanding specialty-specific landing pages',
+          ],
+        },
+        {
+          id: 'dev-08-responsive',
+          index: '08',
+          title: 'Responsive Website Experience',
+          summary:
+            'Ensured layouts, navigation menus, service grids, and contact sections adapt cleanly across desktop, tablet, and mobile viewports.',
+          highlights: [
+            'Readable typography and stacked card layouts on mobile devices',
+            'Accessible tap targets for primary booking and audit CTAs',
+          ],
+        },
+        {
+          id: 'dev-09-content',
+          index: '09',
+          title: 'Website Content Structure',
+          summary:
+            'Aligned page copy hierarchy (headings, scannable service summaries, and blog hub integration) to support both human comprehension and semantic SEO.',
+          highlights: [
+            'Clear H1/H2/H3 section flow across service and informational pages',
+            'Integrated /blogs/ section to support ongoing educational articles and internal linking',
+          ],
+        },
+        {
+          id: 'dev-10-conversion',
+          index: '10',
+          title: 'Conversion and Contact Elements',
+          summary:
+            'Placed action-oriented CTAs throughout key service and homepage sections leading directly to the consultation workflow (/contact-us/).',
+          highlights: [
+            'Primary CTAs: "Book Appointment", "Get a Free Audit", "Book a free consultation now"',
+            'Secondary discovery CTA: "Explore Services"',
+          ],
+        },
+        {
+          id: 'dev-11-tech',
+          index: '11',
+          title: 'Development Technologies',
+          summary:
+            'Built on a maintainable WordPress and Elementor foundation paired with Rank Math SEO configuration—keeping technology claims strictly aligned with confirmed work.',
+          highlights: [
+            'WordPress CMS + Elementor visual layout builder (observed on live site; editable)',
+            'Rank Math SEO configuration for foundational metadata and indexing controls',
+            'No unconfirmed custom backend frameworks or fabricated programming claims',
+          ],
+          note: 'Editable in src/data/portfolioData.ts — add or refine specific plugins, theme details, or custom CSS/JS work you personally delivered.',
+        },
+        {
+          id: 'dev-12-showcase',
+          index: '12',
+          title: 'Final Website Showcase',
+          summary:
+            'Interactive visual evidence slots mapping every major page type and viewport across https://usarcmsolutions.com/.',
+          highlights: [
+            '8 structured showcase frames covering Homepage, Navigation, Services, Billing, Credentialing, Specialties, Desktop, and Mobile',
+            'Click any frame below to inspect details in the fullscreen lightbox or open the live page',
+          ],
+        },
+      ],
+      visualSlots: [
+        {
+          id: 'rcm-vis-home',
+          title: 'Homepage Overview',
+          category: 'Homepage Screenshot',
+          targetUrl: 'https://usarcmsolutions.com/',
+          viewport: 'Desktop',
+          description:
+            'Primary landing experience introducing USA RCM Solutions, core healthcare revenue cycle services, and consultation CTAs.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions homepage desktop layout',
+        },
+        {
+          id: 'rcm-vis-nav',
+          title: 'Main Navigation & Header Architecture',
+          category: 'Main Navigation',
+          targetUrl: 'https://usarcmsolutions.com/',
+          viewport: 'Navigation',
+          description:
+            'Top-level navigation connecting Home, About Us, Services dropdown, Specialities, Blogs, and Contact Us.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions primary navigation menu structure',
+        },
+        {
+          id: 'rcm-vis-services',
+          title: 'Services Hub Architecture',
+          category: 'Service Pages',
+          targetUrl: 'https://usarcmsolutions.com/services/',
+          viewport: 'Page Structure',
+          description:
+            'Central services directory organizing Medical Billing, Credentialing, AR Management, Denial Management, and Virtual Scribe offerings.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions services overview page',
+        },
+        {
+          id: 'rcm-vis-billing',
+          title: 'Medical Billing & Coding Page',
+          category: 'Medical Billing Pages',
+          targetUrl: 'https://usarcmsolutions.com/medical-billing-coding/',
+          viewport: 'Page Structure',
+          description:
+            'Dedicated commercial landing page detailing end-to-end medical billing, coding workflows, and practice revenue support.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions medical billing and coding service page',
+        },
+        {
+          id: 'rcm-vis-cred',
+          title: 'Credentialing & Provider Enrollment Page',
+          category: 'Credentialing Pages',
+          targetUrl: 'https://usarcmsolutions.com/medical-credentialling-service/',
+          viewport: 'Page Structure',
+          description:
+            'Focused service page explaining payer enrollment, provider credentialing workflows, and audit/consultation CTAs.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions medical credentialing service page',
+        },
+        {
+          id: 'rcm-vis-specialties',
+          title: 'Healthcare Specialties Hub',
+          category: 'Specialty Pages',
+          targetUrl: 'https://usarcmsolutions.com/specialities/',
+          viewport: 'Page Structure',
+          description:
+            'Specialty showcase connecting healthcare practice verticals with tailored billing and RCM capabilities.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions healthcare specialties page',
+        },
+        {
+          id: 'rcm-vis-desktop',
+          title: 'Full Desktop Layout System',
+          category: 'Desktop Layout',
+          targetUrl: 'https://usarcmsolutions.com/',
+          viewport: 'Desktop',
+          description:
+            'Wide-viewport grid alignment, typography hierarchy, service cards, and footer navigation across desktop screens.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions desktop responsive layout preview',
+        },
+        {
+          id: 'rcm-vis-mobile',
+          title: 'Responsive Mobile Experience',
+          category: 'Mobile Layout',
+          targetUrl: 'https://usarcmsolutions.com/',
+          viewport: 'Mobile',
+          description:
+            'Mobile-adapted navigation drawer, stacked service blocks, and thumb-friendly booking CTAs for smartphone visitors.',
+          imageUrl: '',
+          altText: 'USA RCM Solutions mobile responsive layout preview',
+        },
+      ],
+    },
+  },
+  {
+    id: 'cs-usa-rcm-seo',
+    slug: 'usa-rcm-solutions-seo-growth',
+    variant: 'seo-growth',
+    title: 'Building Organic Search Visibility for a Healthcare RCM Website',
+    subtitle: 'From foundational SEO implementation to growing search visibility.',
+    clientOrCompany: 'USA RCM Solutions',
+    websiteUrl: 'https://usarcmsolutions.com/',
+    industry: 'Healthcare / Medical Billing / Revenue Cycle Management (RCM)',
+    role: 'Foundational SEO Optimization & Search Performance Monitoring',
+    timeframe: 'GSC Custom Period: Mar 16, 2026 – Dec 2026',
+    relatedCaseStudySlug: 'usa-rcm-solutions-web-development',
+    relatedCaseStudyLabel: 'Explore Development Case Study',
+    overview:
+      'A progressive SEO engagement for USA RCM Solutions—moving from limited initial organic visibility and establishing Google Search Console tracking around the third month, through gradual structural and on-page optimizations, to noticeably stronger search impressions and organic click activity in recent months.',
+    businessChallenge:
+      'Medical billing and Revenue Cycle Management are competitive B2B healthcare search categories. The website began with limited organic search visibility and needed foundational indexing, keyword-aligned service architecture, and structured search tracking before sustainable impression growth could emerge.',
+    initialWebsiteCondition:
+      'Limited initial organic search presence; Google Search Console tracking was established around the third month of the engagement (exact project start date not fabricated) to create a factual visibility baseline.',
+    researchAndAnalysis:
+      'Evaluated commercial medical billing, RCM, credentialing, and specialty search terms using Google Search Console and SEMrush, identifying opportunities to align dedicated service pages and supporting blog content with provider search intent.',
+    seoStrategy:
+      'Followed a steady, foundational-first SEO approach: verify crawlability and indexability, structure dedicated service and specialty pages, optimize on-page signals and internal links, and monitor Search Console trends to guide next-stage CTR and ranking-gap optimizations.',
+    technicalImprovements: [
+      'Website crawlability, indexability, XML sitemap, and robots.txt review',
+      'Canonical tag verification and technical issue identification (including URL hygiene observations)',
+    ],
+    contentStrategy: [
+      'Service page optimization aligned with Medical Billing, Credentialing, AR, and Denial Management intent',
+      'Specialty page structuring, supporting blog strategy, topic clusters, and service-to-blog internal linking',
+    ],
+    keywordStrategy: [
+      'Medical billing, Revenue Cycle Management (RCM), and provider credentialing keywords',
+      'Specialty-related and commercial search intent terms informed by competitor keyword research',
+    ],
+    implementation: [
+      'Established Google Search Console tracking around month three and monitored SEMrush + GSC performance',
+      'Executed progressive title tag, meta description, heading hierarchy, image optimization, and internal linking updates',
+    ],
+    measurableResults: {
+      verifiedSummary:
+        'Latest Google Search Console custom report (beginning March 16, 2026 through December 2026): 495 total organic clicks, 343,000 total impressions, 0.1% average CTR, and 15.1 average position.',
+      analyticsPlaceholders: [
+        {
+          id: 'rcm-gsc-clicks',
+          label: 'Total Organic Clicks (Latest GSC)',
+          metricKey: '495 Clicks',
+          statusNote: 'Custom reporting period starting Mar 16, 2026 extending into Dec 2026 (Web Search).',
+        },
+        {
+          id: 'rcm-gsc-impressions',
+          label: 'Total Search Impressions (Latest GSC)',
+          metricKey: '343,000 (343K)',
+          statusNote: 'Noticeably stronger upward impression trend observed during the latest 3–4 months.',
+        },
+      ],
+    },
+    supportingEvidenceNote:
+      'Both Google Search Console screenshots displayed in this case study are genuine uploaded snapshots from https://usarcmsolutions.com/. Metrics from the two separate reporting windows are never added together or converted into unverified growth rates.',
+    keyLearnings: [
+      'Consistent foundational SEO and structured service pages build impression momentum before CTR and top-3 click conversion mature.',
+      'With 343K impressions at an average position of 15.1 and 0.1% CTR, the highest-leverage next phase is targeting positions 8–20 and improving SERP click-through appeal.',
+    ],
+    seoGrowthDetails: {
+      backgroundStory: [
+        'The website initially had limited organic search visibility in a competitive healthcare RCM market.',
+        'Google Search Console tracking was established around the third month of the project to capture baseline search impressions, clicks, CTR, and average position without guessing prior unmeasured history.',
+        'After establishing tracking, foundational technical reviews, website structure improvements, keyword research, and on-page SEO activities progressed gradually.',
+        'During the latest three to four months shown in the Search Console chart, the website began showing a noticeably stronger upward trend in search impressions and organic click activity—reflecting cumulative indexing, content alignment, and broader search factors rather than claiming single-factor attribution.',
+      ],
+      methodologyDisclaimer:
+        'Data Integrity Note: The two Google Search Console screenshots represent separate reporting snapshots (a Custom range from March 16, 2026 into December 2026, and a 3-Month snapshot from September 16, 2026 into December 2026). Their metrics are never combined, no growth percentages are calculated between them, and no synthetic daily data is generated.',
+      latestSnapshot: {
+        id: 'gsc-latest-custom',
+        badge: 'Primary Evidence · Custom Period',
+        title: 'Latest Google Search Console Performance Report',
+        propertyUrl: 'https://usarcmsolutions.com/',
+        reportingPeriod: 'Custom Range: March 16, 2026 – December 2026 (Daily)',
+        searchType: 'Search type: Web (text)',
+        dataSource: 'Google Search Console (Genuine Uploaded Screenshot)',
+        screenshotUrl: '/assets/projects/usa-rcm/gsc-custom-march-dec-2026.jpg',
+        screenshotAlt:
+          'Google Search Console performance graph for usarcmsolutions.com from March 16, 2026 to December 2026 showing 495 total clicks, 343K total impressions, 0.1% average CTR, and 15.1 average position',
+        screenshotWidth: 1907,
+        screenshotHeight: 792,
+        metrics: {
+          clicks: '495',
+          impressions: '343K',
+          impressionsExact: '343,000',
+          ctr: '0.1%',
+          avgPosition: '15.1',
+        },
+        insights: [
+          'Search visibility started near baseline in mid-March 2026 and built gradually through mid-year.',
+          'Click activity began spiking intermittently in late September / early October 2026 alongside rising impression volume.',
+          'Late October through December 2026 displays a sustained upward impression curve reaching up to ~8K–10K daily impressions.',
+          'High impressions (343K) paired with a 0.1% CTR and 15.1 average position confirm broad query discovery with substantial room to convert page-2/lower-page-1 visibility into clicks.',
+        ],
+        disclaimer:
+          'Primary KPI dashboard figures are sourced directly from this Custom March 16, 2026 – December 2026 Search Console screenshot.',
+      },
+      earlierSnapshot: {
+        id: 'gsc-earlier-3m',
+        badge: 'Supplementary Evidence · 3-Month Snapshot',
+        title: 'Earlier / Supplementary 3-Month GSC Reporting Snapshot',
+        propertyUrl: 'https://usarcmsolutions.com/',
+        reportingPeriod: '3 Months Filter: September 16, 2026 – December 2026 (Daily)',
+        searchType: 'Search type: Web (text)',
+        dataSource: 'Google Search Console (Genuine Uploaded Screenshot)',
+        screenshotUrl: '/assets/projects/usa-rcm/gsc-three-months-snapshot.jpg',
+        screenshotAlt:
+          'Google Search Console 3-month performance snapshot for usarcmsolutions.com showing 340 total clicks, 288K total impressions, 0.1% average CTR, and 14.1 average position',
+        screenshotWidth: 1903,
+        screenshotHeight: 774,
+        metrics: {
+          clicks: '340',
+          impressions: '288K',
+          impressionsExact: '288,000',
+          ctr: '0.1%',
+          avgPosition: '14.1',
+        },
+        insights: [
+          'Displayed strictly as a separate 3-month reporting snapshot—not added to or compared as a percentage growth rate against the custom range.',
+          'Illustrates concentrated search impressions (288K) and click activity (340) during the recent active window.',
+        ],
+        disclaimer:
+          'Separate reporting window shown solely as supplementary evidence; do not sum with the Custom period totals.',
+      },
+      timelinePhases: [
+        {
+          id: 'phase-01',
+          phaseLabel: 'PHASE 01',
+          title: 'Initial Tracking & Baseline',
+          timeframeHint: 'Around Month 3 · Early GSC Baseline (Mar 2026 onward)',
+          accent: 'blue',
+          points: [
+            'Google Search Console tracking established around the third month of the project.',
+            'Initial organic search visibility monitored across Web search queries.',
+            'Website performance baseline observed (low initial daily impressions and clicks).',
+            'Initial technical, structural, and content optimization opportunities identified.',
+          ],
+        },
+        {
+          id: 'phase-02',
+          phaseLabel: 'PHASE 02',
+          title: 'Foundation & Progressive Optimization',
+          timeframeHint: 'Mid-Year Progression · Gradual Structural & On-Page Work',
+          accent: 'violet',
+          points: [
+            'Gradual SEO implementation coordinated alongside website structure improvements.',
+            'Keyword research and commercial search intent analysis across RCM & billing topics.',
+            'On-page SEO improvements (titles, meta descriptions, headings, internal linking).',
+            'Technical SEO review covering crawlability, indexability, sitemaps, and canonicals.',
+            'Ongoing search visibility monitoring and progressive page optimization.',
+          ],
+        },
+        {
+          id: 'phase-03',
+          phaseLabel: 'PHASE 03',
+          title: 'Stronger Search Visibility',
+          timeframeHint: 'Latest 3–4 Months · Upward Impression & Activity Trend',
+          accent: 'cyan',
+          points: [
+            'Noticeably stronger search impressions in recent months visible on the GSC trend line.',
+            'Increased organic search activity and recurring daily click engagement.',
+            'More frequent search visibility across broader healthcare RCM queries (343K total impressions).',
+            'Continued opportunity to elevate average position (15.1) and improve 0.1% CTR.',
+            'Next-stage optimization opportunities mapped from live GSC & SEMrush data.',
+          ],
+        },
+      ],
+      workPillars: [
+        {
+          id: 'seo-pillar-tech',
+          index: '01',
+          title: 'Technical SEO',
+          summary: 'Ensuring search engines can crawl, index, and canonicalize core RCM pages cleanly.',
+          activities: [
+            'Website crawlability review',
+            'Indexability verification across service and specialty pages',
+            'XML sitemap review',
+            'Robots.txt review',
+            'Canonical tags audit',
+            'Technical issue identification and prioritization',
+          ],
+        },
+        {
+          id: 'seo-pillar-keywords',
+          index: '02',
+          title: 'Keyword Research',
+          summary: 'Mapping high-intent healthcare B2B queries across core services and medical specialties.',
+          activities: [
+            'Medical billing keywords',
+            'Revenue cycle management (RCM) keywords',
+            'Provider credentialing keywords',
+            'Specialty-related keywords',
+            'Commercial search intent segmentation',
+            'Competitor keyword research',
+          ],
+        },
+        {
+          id: 'seo-pillar-onpage',
+          index: '03',
+          title: 'On-Page SEO',
+          summary: 'Refining page-level relevancy signals and internal link pathways for users and crawlers.',
+          activities: [
+            'Title tag optimization',
+            'Meta descriptions refinement',
+            'Heading structure (H1–H3) alignment',
+            'Content relevance improvements',
+            'Image optimization & alt attributes',
+            'Internal linking across core pages',
+          ],
+        },
+        {
+          id: 'seo-pillar-structure',
+          index: '04',
+          title: 'Website Structure',
+          summary: 'Building topical depth connecting commercial service hubs with educational content.',
+          activities: [
+            'Service page optimization',
+            'Specialty page structure planning',
+            'Supporting blog strategy',
+            'Topic clusters development',
+            'Service-to-blog internal linking',
+          ],
+        },
+        {
+          id: 'seo-pillar-monitoring',
+          index: '05',
+          title: 'Performance Monitoring',
+          summary: 'Tracking visibility, click behavior, and landing page performance via verified tools.',
+          activities: [
+            'Google Search Console reporting',
+            'SEMrush keyword & visibility tracking',
+            'Organic clicks & search impressions monitoring',
+            'CTR & average position analysis',
+            'Keyword rankings & landing page performance review',
+          ],
+        },
+      ],
+      opportunitiesDisclaimer:
+        'All items below are strategic optimization opportunities identified from current Search Console data—presented transparently as next-step priorities rather than completed results.',
+      opportunities: [
+        {
+          id: 'opp-01',
+          index: '01',
+          title: 'Improve CTR on high-impression queries',
+          rationale: 'With 343K impressions and a 0.1% average CTR, testing sharper value-driven title tags and meta descriptions can unlock more clicks from existing visibility.',
+          priorityFocus: 'High Impact · SERP Snippets',
+        },
+        {
+          id: 'opp-02',
+          index: '02',
+          title: 'Identify relevant keywords ranking between positions 8 and 20',
+          rationale: 'Current average position is 15.1—queries sitting on bottom of page 1 or page 2 represent fast-track targets for page-1 click growth.',
+          priorityFocus: 'High Impact · Striking Distance',
+        },
+        {
+          id: 'opp-03',
+          index: '03',
+          title: 'Improve service page relevance',
+          rationale: 'Deepen commercial service copy, FAQ coverage, and schema clarity on core billing, credentialing, AR, and denial pages.',
+          priorityFocus: 'Commercial Intent',
+        },
+        {
+          id: 'opp-04',
+          index: '04',
+          title: 'Strengthen specialty page optimization',
+          rationale: 'Expand specialty-specific proof points, terminology, and dedicated landing paths under the Specialties hub.',
+          priorityFocus: 'Topical Depth',
+        },
+        {
+          id: 'opp-05',
+          index: '05',
+          title: 'Improve internal linking',
+          rationale: 'Channel authority from high-impression informational blog pages directly into core commercial RCM service pages using descriptive anchor text.',
+          priorityFocus: 'Site Equity',
+        },
+        {
+          id: 'opp-06',
+          index: '06',
+          title: 'Expand supporting content',
+          rationale: 'Publish targeted topic-cluster articles addressing payer enrollment, claim denial codes, and specialty RCM workflows.',
+          priorityFocus: 'Topic Clusters',
+        },
+        {
+          id: 'opp-07',
+          index: '07',
+          title: 'Review keyword cannibalization',
+          rationale: 'Audit Search Console query-to-URL mappings to ensure multiple pages are not competing for identical billing or credentialing keywords.',
+          priorityFocus: 'Query Consolidation',
+        },
+        {
+          id: 'opp-08',
+          index: '08',
+          title: 'Monitor indexing and technical health',
+          rationale: 'Keep track of canonicals, crawl errors, URL slug consistency, and sitemap coverage as new content is published.',
+          priorityFocus: 'Technical Hygiene',
+        },
+        {
+          id: 'opp-09',
+          index: '09',
+          title: 'Improve conversion tracking',
+          rationale: 'Connect organic landing page performance with appointment booking and free-audit form conversion events for full-funnel attribution.',
+          priorityFocus: 'Measurement & ROI',
+        },
+      ],
+    },
   },
 ];
 

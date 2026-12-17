@@ -148,7 +148,7 @@ export const ProjectsAndCaseStudies: React.FC<ProjectsAndCaseStudiesProps> = ({
                       {/* Unboxed Metadata Line */}
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-[#A4AEC0]">
                         <span className="font-medium text-[#4D7CFE]">
-                          {project.industry}
+                          {project.categoryLabel ?? project.industry}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{project.role}</span>
@@ -171,25 +171,55 @@ export const ProjectsAndCaseStudies: React.FC<ProjectsAndCaseStudiesProps> = ({
                   </div>
 
                   {/* Card Actions */}
-                  <div className="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onOpenProjectModal(project)}
-                      className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4D7CFE] hover:bg-[#3B66F5] text-white text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      <span>View Project</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2">
+                    {project.caseStudies && project.caseStudies.length > 0 ? (
+                      <>
+                        {project.caseStudies.map((csLink) => (
+                          <button
+                            key={csLink.slug}
+                            type="button"
+                            onClick={() => onOpenCaseStudy(csLink.slug)}
+                            className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                              csLink.tone === 'violet'
+                                ? 'border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 hover:bg-[#8B5CF6]/20 text-[#8B5CF6] dark:text-[#C4B5FD]'
+                                : 'bg-[#4D7CFE] hover:bg-[#3B66F5] text-white'
+                            }`}
+                          >
+                            <FileText className="w-3.5 h-3.5 shrink-0" />
+                            <span>{csLink.label}</span>
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={() => onOpenProjectModal(project)}
+                          className="min-h-[40px] inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#4D7CFE] text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer ml-auto"
+                        >
+                          <span>Overview</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      </>
+                    ) : (
+                      <div className="w-full flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onOpenProjectModal(project)}
+                          className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4D7CFE] hover:bg-[#3B66F5] text-white text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          <span>View Project</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
 
-                    {project.caseStudySlug && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenCaseStudy(project.caseStudySlug!)}
-                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#4D7CFE] text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer"
-                      >
-                        <FileText className="w-3.5 h-3.5 text-[#4D7CFE]" />
-                        <span>View Case Study</span>
-                      </button>
+                        {project.caseStudySlug && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenCaseStudy(project.caseStudySlug!)}
+                            className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#4D7CFE] text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer"
+                          >
+                            <FileText className="w-3.5 h-3.5 text-[#4D7CFE]" />
+                            <span>View Case Study</span>
+                          </button>
+                        )}
+                      </div>
                     )}
                   </div>
                 </article>
@@ -408,19 +438,42 @@ export const ProjectsAndCaseStudies: React.FC<ProjectsAndCaseStudiesProps> = ({
                 </span>
               )}
 
-              {selectedProjectModal.caseStudySlug && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const slug = selectedProjectModal.caseStudySlug!;
-                    onOpenProjectModal(null);
-                    onOpenCaseStudy(slug);
-                  }}
-                  className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#4D7CFE] hover:bg-[#3B66F5] text-white text-xs font-semibold cursor-pointer"
-                >
-                  <span>Open Full Case Study</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
+              {selectedProjectModal.caseStudies && selectedProjectModal.caseStudies.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  {selectedProjectModal.caseStudies.map((csLink) => (
+                    <button
+                      key={csLink.slug}
+                      type="button"
+                      onClick={() => {
+                        onOpenProjectModal(null);
+                        onOpenCaseStudy(csLink.slug);
+                      }}
+                      className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+                        csLink.tone === 'violet'
+                          ? 'border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 hover:bg-[#8B5CF6]/20 text-[#8B5CF6] dark:text-[#C4B5FD]'
+                          : 'bg-[#4D7CFE] hover:bg-[#3B66F5] text-white'
+                      }`}
+                    >
+                      <span>{csLink.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                selectedProjectModal.caseStudySlug && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const slug = selectedProjectModal.caseStudySlug!;
+                      onOpenProjectModal(null);
+                      onOpenCaseStudy(slug);
+                    }}
+                    className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#4D7CFE] hover:bg-[#3B66F5] text-white text-xs font-semibold cursor-pointer"
+                  >
+                    <span>Open Full Case Study</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                )
               )}
             </div>
           </div>

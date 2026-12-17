@@ -70,6 +70,12 @@ export interface ExperienceItem {
   responsibilities: string[];
 }
 
+export interface ProjectCaseStudyLink {
+  label: string;
+  slug: string;
+  tone?: 'blue' | 'violet' | 'cyan';
+}
+
 export interface PortfolioProject {
   id: string;
   slug: string;
@@ -78,6 +84,7 @@ export interface PortfolioProject {
   screenshotUrl: string; // Optional path to actual desktop screenshot
   mobileScreenshotUrl?: string;
   industry: string;
+  categoryLabel?: string; // Optional custom display label (e.g. "Healthcare | Website Development | SEO")
   role: string;
   period: string;
   categories: Exclude<ProjectCategory, 'All Projects'>[];
@@ -88,6 +95,7 @@ export interface PortfolioProject {
   marketingContributions: string[];
   verifiedResults: string | null; // Strictly null unless verified
   caseStudySlug?: string;
+  caseStudies?: ProjectCaseStudyLink[];
   isPlaceholderSlot?: boolean;
 }
 
@@ -99,15 +107,88 @@ export interface CaseStudyMetricPlaceholder {
   screenshotUrl?: string;
 }
 
+export interface DevelopmentSectionItem {
+  id: string;
+  index: string;
+  title: string;
+  summary: string;
+  highlights: string[];
+  note?: string;
+}
+
+export interface ShowcaseVisualSlot {
+  id: string;
+  title: string;
+  category: string;
+  targetUrl: string;
+  viewport: 'Desktop' | 'Mobile' | 'Navigation' | 'Page Structure';
+  description: string;
+  imageUrl: string; // Leave empty for polished placeholder until real screenshot is added
+  altText: string;
+}
+
+export interface GscSnapshotData {
+  id: string;
+  badge: string;
+  title: string;
+  propertyUrl: string;
+  reportingPeriod: string;
+  searchType: string;
+  dataSource: string;
+  screenshotUrl: string;
+  screenshotAlt: string;
+  screenshotWidth: number;
+  screenshotHeight: number;
+  metrics: {
+    clicks: string;
+    impressions: string;
+    impressionsExact: string;
+    ctr: string;
+    avgPosition: string;
+  };
+  insights: string[];
+  disclaimer: string;
+}
+
+export interface SeoTimelinePhase {
+  id: string;
+  phaseLabel: string;
+  title: string;
+  timeframeHint: string;
+  accent: 'blue' | 'violet' | 'cyan';
+  points: string[];
+}
+
+export interface SeoWorkPillar {
+  id: string;
+  index: string;
+  title: string;
+  summary: string;
+  activities: string[];
+}
+
+export interface SeoOpportunityItem {
+  id: string;
+  index: string;
+  title: string;
+  rationale: string;
+  priorityFocus: string;
+}
+
 export interface CaseStudy {
   id: string;
   slug: string;
+  variant?: 'standard' | 'development' | 'seo-growth';
   title: string;
+  subtitle?: string;
   clientOrCompany: string;
+  websiteUrl?: string;
   industry: string;
   role: string;
   timeframe: string;
   overview: string;
+  relatedCaseStudySlug?: string;
+  relatedCaseStudyLabel?: string;
   businessChallenge: string;
   initialWebsiteCondition: string;
   researchAndAnalysis: string;
@@ -122,6 +203,23 @@ export interface CaseStudy {
   };
   supportingEvidenceNote: string;
   keyLearnings: string[];
+  // Optional structured extensions for dedicated Development & SEO Growth case studies
+  developmentDetails?: {
+    sections: DevelopmentSectionItem[];
+    visualSlots: ShowcaseVisualSlot[];
+    technologiesNote: string;
+    confirmedStack: { name: string; role: string; confirmedScope: string }[];
+  };
+  seoGrowthDetails?: {
+    backgroundStory: string[];
+    methodologyDisclaimer: string;
+    latestSnapshot: GscSnapshotData;
+    earlierSnapshot: GscSnapshotData;
+    timelinePhases: SeoTimelinePhase[];
+    workPillars: SeoWorkPillar[];
+    opportunities: SeoOpportunityItem[];
+    opportunitiesDisclaimer: string;
+  };
 }
 
 export interface SocialPostItem {
