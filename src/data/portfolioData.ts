@@ -5,12 +5,14 @@ import type {
   ExpertisePillar,
   HighlightMetric,
   PortfolioProject,
+  SeoExpertiseGroup,
   SiteConfig,
   SocialBrandAccount,
   SocialLinkConfig,
   SocialPostItem,
   TestimonialItem,
   ToolCategory,
+  WebDevProjectItem,
   WebsiteScreenshotItem,
   WorkflowItem,
 } from '../types/portfolio';
@@ -28,7 +30,7 @@ import type {
 export const siteConfig: SiteConfig = {
   brandName: 'FAKHAR HAFEEZ',
   fullName: 'Fakhar Hafeez',
-  roleTitle: 'SEO Strategist | Web Developer | Digital Marketing Professional',
+  roleTitle: 'SEO Strategist & Organic Growth Specialist',
   canonicalBaseUrl: 'https://fakharhafeez.com',
   email: 'fakharhafeez98@gmail.com',
   location: 'Sadiqabad, Rawalpindi, Pakistan',
@@ -47,12 +49,17 @@ export const siteConfig: SiteConfig = {
 };
 
 export const heroData = {
-  headlineLine1: 'Building Digital Experiences.',
-  headlineLine2: 'Growing Organic Visibility.',
+  primaryTitle: 'SEO Strategist & Organic Growth Specialist',
+  supportingTitles: [
+    'Web Development Professional',
+    'Social Media & Digital Marketing Specialist',
+  ],
+  headlineLine1: 'Driving Organic Growth Through',
+  headlineLine2: 'Strategic SEO & Digital Experiences.',
   supportingDescription:
-    "I'm Fakhar Hafeez — an SEO strategist, web development professional, and digital marketing specialist passionate about building better websites, improving search visibility, and creating measurable digital growth.",
+    "I'm Fakhar Hafeez, an SEO professional specializing in organic search growth, technical optimization, content strategy and digital visibility. Alongside SEO, I work in website development and social media management, combining technical knowledge and creative execution to build stronger digital experiences.",
   specialties: [
-    'SEO & Organic Growth',
+    'SEO & Organic Growth (Primary)',
     'Web Development',
     'Social Media & Digital Marketing',
   ],
@@ -120,6 +127,80 @@ export const highlightsData: HighlightMetric[] = [
     source: 'Pending Confirmation',
     needsVerification: true,
     verificationNote: 'Confirm whether to display exact start year or verified years count prior to launch.',
+  },
+];
+
+export const seoExpertiseGroupsData: SeoExpertiseGroup[] = [
+  {
+    id: 'seo-group-technical',
+    index: '01',
+    title: 'Technical Architecture & Site Diagnostics',
+    description:
+      'Building crawlable, indexable foundations where search engines interpret site hierarchy, canonical signals, and structured entities cleanly.',
+    accent: 'blue',
+    capabilities: [
+      'Technical SEO',
+      'SEO Audits',
+      'Schema Markup',
+      'Internal Linking',
+    ],
+  },
+  {
+    id: 'seo-group-strategy',
+    index: '02',
+    title: 'Search Intelligence & Market Targeting',
+    description:
+      'Uncovering high-intent opportunities across local, national, and international SERPs through deep keyword and competitor research.',
+    accent: 'cyan',
+    capabilities: [
+      'Keyword Research',
+      'Competitor Analysis',
+      'Local SEO',
+      'International SEO',
+    ],
+  },
+  {
+    id: 'seo-group-authority',
+    index: '03',
+    title: 'On-Page Relevance, Content & Authority',
+    description:
+      'Aligning page structure, editorial strategy, E-E-A-T trust signals, and off-page authority to earn durable organic rankings.',
+    accent: 'violet',
+    capabilities: [
+      'On-Page SEO',
+      'Content Strategy',
+      'Off-Page SEO',
+      'Link Building',
+      'E-E-A-T',
+    ],
+  },
+  {
+    id: 'seo-group-verticals',
+    index: '04',
+    title: 'Commercial & Industry Verticals',
+    description:
+      'Specialized organic growth execution for regulated healthcare/RCM brands, e-commerce catalogs, and conversion-focused lead generation.',
+    accent: 'blue',
+    capabilities: [
+      'Healthcare SEO',
+      'E-commerce SEO',
+      'Lead Generation',
+    ],
+  },
+  {
+    id: 'seo-group-ai-leadership',
+    index: '05',
+    title: 'AI Search Visibility & SEO Leadership',
+    description:
+      'Preparing brands for modern answer engines while leading writers, designers, developers, and reporting cadences.',
+    accent: 'violet',
+    capabilities: [
+      'AEO',
+      'GEO',
+      'AI Search Optimization',
+      'SEO Reporting',
+      'SEO Team Leadership',
+    ],
   },
 ];
 
@@ -222,13 +303,13 @@ export const toolsDashboardData: ToolCategory[] = [
     category: 'SEO, Analytics & AI Search',
     summary: 'Core diagnostic, crawl, research, and measurement stack used in daily SEO leadership.',
     tools: [
-      { name: 'Google Search Console', focus: 'Indexing, clicks, impressions, query diagnostics', verified: true },
-      { name: 'Google Analytics', focus: 'Traffic attribution, user behavior, lead tracking', verified: true },
       { name: 'SEMrush', focus: 'Keyword research, competitor gap & domain audits', verified: true },
       { name: 'Ahrefs', focus: 'Backlink profile analysis & content gap research', verified: true },
       { name: 'Screaming Frog', focus: 'Technical site crawls, redirects, metadata & structure', verified: true },
-      { name: 'Schema Markup', focus: 'Structured data for rich results, AEO & entities', verified: true },
-      { name: 'Yoast SEO', focus: 'WordPress on-page & XML sitemap governance', verified: true },
+      { name: 'Google Search Console', focus: 'Indexing, clicks, impressions, query diagnostics', verified: true },
+      { name: 'Google Analytics', focus: 'Traffic attribution, user behavior, lead tracking', verified: true },
+      { name: 'WordPress', focus: 'SEO-friendly CMS architecture, service & landing pages', verified: true },
+      { name: 'Yoast', focus: 'WordPress on-page & XML sitemap governance', verified: true },
       { name: 'Rank Math', focus: 'WordPress technical SEO, schema & redirects', verified: true },
     ],
   },
@@ -284,7 +365,7 @@ export const experienceData: ExperienceItem[] = [
     id: 'exp-genmeditech',
     company: 'GenMediTech',
     role: 'SEO Team Lead / Digital Marketing Lead',
-    period: 'March 2025 – Present (CV Date)',
+    period: 'March 2025 – Present (supplied CV; dates to be verified)',
     industry: 'Healthcare Technology & Services',
     dateConflictFlag:
       'CV lists March 2025 – Present while Star Billing Solutions begins October 2026 – Present. Confirm exact transition or concurrent arrangement prior to public launch.',
@@ -1612,6 +1693,49 @@ export const socialPostsData: SocialPostItem[] = [
     imageUrl: '',
     postUrl: '',
     statusNote: 'Awaiting actual post screenshot',
+  },
+];
+
+export const webDevProjectsData: WebDevProjectItem[] = [
+  {
+    id: 'webdev-usa-rcm',
+    slug: 'usa-rcm-solutions-web-development',
+    name: 'USA RCM Solutions',
+    websiteUrl: 'https://usarcmsolutions.com/',
+    shortDescription:
+      'Multi-page healthcare Revenue Cycle Management website built to communicate medical billing, credentialing, AR, and denial management services clearly to healthcare providers.',
+    developmentRole: 'Website Development & Foundational SEO Architecture',
+    technologies: ['WordPress', 'Elementor', 'Rank Math SEO', 'Responsive Page Structure'],
+    desktopScreenshotUrl: '', // Provide actual desktop homepage capture to replace placeholder
+    mobileScreenshotUrl: '', // Provide actual mobile capture when available
+    screenshotStatusNote: 'Actual homepage screenshot pending upload — please provide a verified capture of usarcmsolutions.com.',
+    caseStudySlug: 'usa-rcm-solutions-web-development',
+  },
+  {
+    id: 'webdev-genmeditech',
+    slug: 'genmeditech-web-development',
+    name: 'GenMediTech',
+    websiteUrl: '',
+    shortDescription:
+      'Healthcare technology website architecture featuring conversion-focused service pages, location landing pages, and editorial content hubs.',
+    developmentRole: 'Website Structure, Landing Page Planning & Technical Improvements',
+    technologies: ['WordPress', 'HTML / CSS', 'Conversion Page Structure'],
+    desktopScreenshotUrl: '',
+    mobileScreenshotUrl: '',
+    screenshotStatusNote: 'Add actual desktop and mobile homepage screenshots for GenMediTech in portfolioData.ts.',
+  },
+  {
+    id: 'webdev-prospect',
+    slug: 'prospect-healthcare-web-development',
+    name: 'Prospect Healthcare Solutions',
+    websiteUrl: '',
+    shortDescription:
+      'Medical billing and healthcare services website with streamlined navigation, internal linking structure, and inquiry conversion pathways.',
+    developmentRole: 'Website Structure Optimization & Developer/UI Coordination',
+    technologies: ['WordPress', 'HTML / CSS', 'Navigation & Conversion Architecture'],
+    desktopScreenshotUrl: '',
+    mobileScreenshotUrl: '',
+    screenshotStatusNote: 'Add actual desktop and mobile homepage screenshots for Prospect Healthcare Solutions in portfolioData.ts.',
   },
 ];
 

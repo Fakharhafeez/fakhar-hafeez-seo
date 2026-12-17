@@ -10,13 +10,13 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Home', path: '/', sectionId: 'home' },
-  { label: 'About', path: '/', sectionId: 'about' },
-  { label: 'Expertise', path: '/', sectionId: 'expertise' },
-  { label: 'Experience', path: '/', sectionId: 'experience' },
-  { label: 'Projects', path: '/', sectionId: 'projects' },
-  { label: 'Case Studies', path: '/', sectionId: 'case-studies' },
+  { label: 'Overview', path: '/', sectionId: 'home' },
+  { label: 'SEO Expertise', path: '/', sectionId: 'seo-expertise' },
+  { label: 'SEO Work', path: '/', sectionId: 'seo-projects' },
+  { label: 'Web Dev', path: '/', sectionId: 'web-development' },
   { label: 'Social Media', path: '/', sectionId: 'social-media' },
+  { label: 'Experience', path: '/', sectionId: 'experience' },
+  { label: 'Skills', path: '/', sectionId: 'education-skills' },
   { label: 'Contact', path: '/', sectionId: 'contact' },
 ];
 
@@ -49,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Single-line Wordmark */}
+        {/* Wordmark */}
         <a
           href="/"
           onClick={(e) => {
@@ -61,12 +61,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           {siteConfig.brandName}
         </a>
 
-        {/* Zone 2: Clean Single-line Typography Links */}
+        {/* Primary Links (SEO-First Section Order) */}
         <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 xl:gap-6">
           {NAV_ITEMS.map((item) => {
             const isSubRouteActive =
-              (item.sectionId === 'projects' && currentPath.startsWith('/projects')) ||
-              (item.sectionId === 'case-studies' && currentPath.startsWith('/case-studies')) ||
+              (item.sectionId === 'seo-expertise' && currentPath === '/seo-expertise') ||
+              (item.sectionId === 'seo-projects' &&
+                (currentPath.startsWith('/projects') ||
+                  currentPath === '/case-studies' ||
+                  (currentPath.startsWith('/case-studies/') &&
+                    currentPath !== '/case-studies/usa-rcm-solutions-web-development'))) ||
+              (item.sectionId === 'web-development' &&
+                (currentPath === '/web-development' ||
+                  currentPath === '/case-studies/usa-rcm-solutions-web-development')) ||
               (item.sectionId === 'social-media' && currentPath === '/social-media');
 
             return (
@@ -89,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Theme Switcher + Primary Action */}
+        {/* Theme Switcher + CTA */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
@@ -109,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs xl:text-sm font-semibold rounded-lg bg-[#4D7CFE] hover:bg-[#3B66F5] text-white transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-[#4D7CFE]/20"
           >
-            <span>Let&apos;s Work Together</span>
+            <span>Let&apos;s Connect</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
@@ -125,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Responsive Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1020] px-4 py-5">
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
@@ -151,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#4D7CFE] hover:bg-[#3B66F5] text-white text-sm font-semibold transition-colors"
               >
-                <span>Let&apos;s Work Together</span>
+                <span>Let&apos;s Connect</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>

@@ -1,12 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { AboutAndExpertise } from './components/AboutAndExpertise';
-import { ExperienceAndWorkflow } from './components/ExperienceAndWorkflow';
-import { ProjectsAndCaseStudies } from './components/ProjectsAndCaseStudies';
+import { SeoExpertiseSection } from './components/SeoExpertiseSection';
+import { SeoProjectsSection } from './components/SeoProjectsSection';
+import { WebDevelopmentSection } from './components/WebDevelopmentSection';
+import { SocialMediaSection } from './components/SocialMediaSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { EducationAndSkillsSection } from './components/EducationAndSkillsSection';
+import { ContactSection } from './components/ContactSection';
 import { CaseStudyPage } from './components/CaseStudyPage';
-import { SocialAndScreenshots } from './components/SocialAndScreenshots';
-import { TestimonialsAndContact } from './components/TestimonialsAndContact';
 import { LightboxModal, type LightboxItem } from './components/LightboxModal';
 import { NotFoundPage } from './components/NotFoundPage';
 import { caseStudiesData, siteConfig } from './data/portfolioData';
@@ -14,8 +16,10 @@ import type { PortfolioProject, ProjectCategory } from './types/portfolio';
 
 const VALID_BASE_PATHS = new Set([
   '/',
+  '/seo-expertise',
   '/projects',
   '/case-studies',
+  '/web-development',
   '/social-media',
 ]);
 
@@ -78,7 +82,7 @@ export default function App() {
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     const metaDescEl = document.querySelector('meta[name="description"]');
     const defaultDescription =
-      'Portfolio of Fakhar Hafeez — SEO Team Lead, Web Development Professional, and Digital Marketing Specialist focused on organic growth, technical SEO, and AEO/GEO.';
+      'Portfolio of Fakhar Hafeez — SEO Strategist & Organic Growth Specialist, with capabilities in Web Development and Social Media Management.';
     const origin = window.location.origin || siteConfig.canonicalBaseUrl;
 
     if (caseStudyMatch) {
@@ -98,7 +102,7 @@ export default function App() {
         canonicalEl.setAttribute('href', `${origin}/404`);
       }
     } else {
-      document.title = `${siteConfig.fullName} — SEO Strategist, Web Developer & Digital Marketer`;
+      document.title = `${siteConfig.fullName} — SEO Strategist & Organic Growth Specialist`;
       if (metaDescEl) {
         metaDescEl.setAttribute('content', defaultDescription);
       }
@@ -135,33 +139,25 @@ export default function App() {
     [currentPath, scrollToSection]
   );
 
-  const handleSelectPillarWork = useCallback(
-    (category: ProjectCategory) => {
-      setActiveProjectCategory(category);
-      handleNavigate('/', 'projects');
-    },
-    [handleNavigate]
-  );
-
-  const handleOpenCaseStudy = useCallback(
-    (slug: string) => {
-      const targetPath = `/case-studies/${slug}`;
-      window.history.pushState({}, '', targetPath);
-      setCurrentPath(targetPath);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    []
-  );
+  const handleOpenCaseStudy = useCallback((slug: string) => {
+    const targetPath = `/case-studies/${slug}`;
+    window.history.pushState({}, '', targetPath);
+    setCurrentPath(targetPath);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleOpenLightbox = useCallback((items: LightboxItem[], startIndex: number) => {
     setLightboxItems(items);
     setLightboxIndex(startIndex);
   }, []);
 
-  // Scroll to section if loaded directly on /projects, /case-studies, /social-media
+  // Scroll to section if loaded directly on a section route
   useEffect(() => {
-    if (currentPath === '/projects') scrollToSection('projects');
-    if (currentPath === '/case-studies') scrollToSection('case-studies');
+    if (currentPath === '/seo-expertise') scrollToSection('seo-expertise');
+    if (currentPath === '/projects' || currentPath === '/case-studies') {
+      scrollToSection('seo-projects');
+    }
+    if (currentPath === '/web-development') scrollToSection('web-development');
     if (currentPath === '/social-media') scrollToSection('social-media');
   }, [currentPath, scrollToSection]);
 
@@ -177,7 +173,14 @@ export default function App() {
       {caseStudyMatch ? (
         <CaseStudyPage
           caseStudy={caseStudyMatch}
-          onBack={() => handleNavigate('/', 'case-studies')}
+          onBack={() =>
+            handleNavigate(
+              '/',
+              caseStudyMatch.variant === 'development'
+                ? 'web-development'
+                : 'seo-projects'
+            )
+          }
           onNavigateContact={() => handleNavigate('/', 'contact')}
           onOpenCaseStudy={handleOpenCaseStudy}
           onOpenLightbox={handleOpenLightbox}
@@ -189,18 +192,39 @@ export default function App() {
         />
       ) : (
         <main>
+          {/* 01. Hero / Introduction */}
           <HeroSection onNavigate={handleNavigate} />
-          <AboutAndExpertise onSelectProjectFilter={handleSelectPillarWork} />
-          <ExperienceAndWorkflow />
-          <ProjectsAndCaseStudies
+
+          {/* 02. SEO Expertise (Primary Capability) */}
+          <SeoExpertiseSection />
+
+          {/* 03. SEO Projects & Case Studies */}
+          <SeoProjectsSection
             activeCategory={activeProjectCategory}
             onSelectCategory={setActiveProjectCategory}
             onOpenCaseStudy={handleOpenCaseStudy}
             selectedProjectModal={selectedProjectModal}
             onOpenProjectModal={setSelectedProjectModal}
+            onOpenLightbox={handleOpenLightbox}
           />
-          <SocialAndScreenshots onOpenLightbox={handleOpenLightbox} />
-          <TestimonialsAndContact onNavigate={handleNavigate} />
+
+          {/* 04. Web Development (Secondary Capability) */}
+          <WebDevelopmentSection
+            onOpenCaseStudy={handleOpenCaseStudy}
+            onOpenLightbox={handleOpenLightbox}
+          />
+
+          {/* 05. Social Media Management (Third Capability) */}
+          <SocialMediaSection onOpenLightbox={handleOpenLightbox} />
+
+          {/* 06. Professional Experience */}
+          <ExperienceSection />
+
+          {/* 07. Education & Skills */}
+          <EducationAndSkillsSection />
+
+          {/* 08. Contact */}
+          <ContactSection onNavigate={handleNavigate} />
         </main>
       )}
 

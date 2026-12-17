@@ -35,6 +35,29 @@ export interface HighlightMetric {
   verificationNote?: string;
 }
 
+export interface SeoExpertiseGroup {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  accent: 'blue' | 'violet' | 'cyan';
+  capabilities: string[];
+}
+
+export interface WebDevProjectItem {
+  id: string;
+  slug: string;
+  name: string;
+  websiteUrl: string;
+  shortDescription: string;
+  developmentRole: string;
+  technologies: string[];
+  desktopScreenshotUrl: string;
+  mobileScreenshotUrl: string;
+  screenshotStatusNote: string;
+  caseStudySlug?: string;
+}
+
 export interface ExpertisePillar {
   id: string;
   index: string;
