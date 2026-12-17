@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SeoExpertiseSection } from './components/SeoExpertiseSection';
+import { SeoToolsSection } from './components/SeoToolsSection';
 import { SeoProjectsSection } from './components/SeoProjectsSection';
 import { WebDevelopmentSection } from './components/WebDevelopmentSection';
 import { SocialMediaSection } from './components/SocialMediaSection';
@@ -198,7 +199,10 @@ export default function App() {
           {/* 02. SEO Expertise (Primary Capability) */}
           <SeoExpertiseSection />
 
-          {/* 03. SEO Projects & Case Studies */}
+          {/* 03. SEO Tools & Technology Stack */}
+          <SeoToolsSection />
+
+          {/* 04. SEO Projects & Case Studies */}
           <SeoProjectsSection
             activeCategory={activeProjectCategory}
             onSelectCategory={setActiveProjectCategory}

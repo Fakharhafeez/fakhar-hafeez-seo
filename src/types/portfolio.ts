@@ -44,6 +44,32 @@ export interface SeoExpertiseGroup {
   capabilities: string[];
 }
 
+export interface SeoExpertiseCategory {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  accent: 'blue' | 'violet' | 'cyan';
+  items: string[];
+}
+
+export interface SeoToolItem {
+  id: string;
+  name: string;
+  logoSrc: string;
+  description: string;
+  verifiedInPortfolio: boolean;
+  enabled: boolean;
+}
+
+export interface SeoToolCategory {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  tools: SeoToolItem[];
+}
+
 export interface WebDevProjectItem {
   id: string;
   slug: string;

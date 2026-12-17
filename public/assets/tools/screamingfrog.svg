@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Screaming Frog SEO Spider">
+  <rect width="64" height="64" rx="14" fill="#179A3F"/>
+  <circle cx="24" cy="24" r="6" fill="#FFFFFF"/>
+  <circle cx="40" cy="24" r="6" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="24" r="2.6" fill="#102A18"/>
+  <circle cx="39.5" cy="24" r="2.6" fill="#102A18"/>
+  <path d="M18 35c0 8.2 6.3 14 14 14s14-5.8 14-14H18z" fill="#0E5A25"/>
+  <path d="M22 37.5c2.2 3.8 5.8 5.8 10 5.8s7.8-2 10-5.8H22z" fill="#A3E635"/>
+</svg>

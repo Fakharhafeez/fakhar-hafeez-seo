@@ -5,7 +5,9 @@ import type {
   ExpertisePillar,
   HighlightMetric,
   PortfolioProject,
+  SeoExpertiseCategory,
   SeoExpertiseGroup,
+  SeoToolCategory,
   SiteConfig,
   SocialBrandAccount,
   SocialLinkConfig,
@@ -50,14 +52,15 @@ export const siteConfig: SiteConfig = {
 
 export const heroData = {
   primaryTitle: 'SEO Strategist & Organic Growth Specialist',
+  positioningLine: 'SEO Strategy | Technical SEO | Organic Growth',
   supportingTitles: [
     'Web Development Professional',
     'Social Media & Digital Marketing Specialist',
   ],
-  headlineLine1: 'Driving Organic Growth Through',
-  headlineLine2: 'Strategic SEO & Digital Experiences.',
+  headlineLine1: 'Turning Search Visibility Into',
+  headlineLine2: 'Sustainable Organic Growth.',
   supportingDescription:
-    "I'm Fakhar Hafeez, an SEO professional specializing in organic search growth, technical optimization, content strategy and digital visibility. Alongside SEO, I work in website development and social media management, combining technical knowledge and creative execution to build stronger digital experiences.",
+    "I'm Fakhar Hafeez, an SEO Strategist specializing in technical optimization, organic growth, search visibility and performance-driven SEO strategies. I combine analytical thinking, technical knowledge and strategic execution to help businesses build stronger search presence.",
   specialties: [
     'SEO & Organic Growth (Primary)',
     'Web Development',
@@ -127,6 +130,370 @@ export const highlightsData: HighlightMetric[] = [
     source: 'Pending Confirmation',
     needsVerification: true,
     verificationNote: 'Confirm whether to display exact start year or verified years count prior to launch.',
+  },
+];
+
+export const seoExpertiseCategoriesData: SeoExpertiseCategory[] = [
+  {
+    id: 'seo-cat-onpage',
+    index: '01',
+    title: 'On-Page SEO',
+    description:
+      'Page-level optimization aligning metadata, content depth, internal link equity, and search intent so search engines and buyers understand every URL clearly.',
+    accent: 'blue',
+    items: [
+      'Title tags and meta descriptions',
+      'Heading hierarchy',
+      'Content optimization',
+      'Internal linking',
+      'Search intent alignment',
+      'Image optimization',
+      'URL structure',
+    ],
+  },
+  {
+    id: 'seo-cat-offpage',
+    index: '02',
+    title: 'Off-Page SEO',
+    description:
+      'Authority acquisition and backlink intelligence focused on editorial relevance, clean link profiles, and competitive domain trust.',
+    accent: 'violet',
+    items: [
+      'Link building',
+      'Guest posting and outreach',
+      'Contextual backlinks',
+      'Authority building',
+      'Backlink quality audits',
+      'Brand mentions',
+      'Competitor backlink analysis',
+    ],
+  },
+  {
+    id: 'seo-cat-technical',
+    index: '03',
+    title: 'Technical SEO',
+    description:
+      'Engineering crawlable, indexable website foundations that eliminate technical bottlenecks and clarify structured site signals.',
+    accent: 'cyan',
+    items: [
+      'Crawling and indexation',
+      'Website architecture',
+      'XML sitemaps',
+      'Robots.txt',
+      'Canonical tags',
+      'Core Web Vitals',
+      'Schema markup',
+      'Technical audits',
+    ],
+  },
+  {
+    id: 'seo-cat-local',
+    index: '04',
+    title: 'Local SEO',
+    description:
+      'Strengthening regional visibility across map packs, location-specific service pages, and consistent local business entities.',
+    accent: 'blue',
+    items: [
+      'Google Business Profile',
+      'Local keyword research',
+      'Location landing pages',
+      'Local citations',
+      'Map visibility',
+      'Local competitor analysis',
+    ],
+  },
+  {
+    id: 'seo-cat-international',
+    index: '05',
+    title: 'International SEO',
+    description:
+      'Structuring multi-region search strategies tailored to country-level keyword intent, market expectations, and regional targeting.',
+    accent: 'cyan',
+    items: [
+      'Country targeting',
+      'International keyword research',
+      'Market-specific content',
+      'Language and location targeting',
+      'International website structure',
+    ],
+  },
+  {
+    id: 'seo-cat-ecommerce',
+    index: '06',
+    title: 'E-Commerce SEO',
+    description:
+      'Turning commercial product catalogs and collection hierarchies into discoverable, structured storefronts ready for high-intent buyers.',
+    accent: 'violet',
+    items: [
+      'Product page optimization',
+      'Category and collection pages',
+      'Product schema',
+      'E-commerce site architecture',
+      'Product keyword research',
+      'Shopify and WooCommerce SEO',
+    ],
+  },
+  {
+    id: 'seo-cat-keyword-content',
+    index: '07',
+    title: 'Keyword Research & Content Strategy',
+    description:
+      'Translating SERP intelligence and competitor gaps into structured topic clusters, pillar architectures, and editorial briefs that convert.',
+    accent: 'blue',
+    items: [
+      'Keyword mapping',
+      'Competitor analysis',
+      'Search intent',
+      'Topic clusters',
+      'Pillar pages',
+      'Content briefs',
+      'Content optimization',
+      'Internal linking strategy',
+    ],
+  },
+  {
+    id: 'seo-cat-aeo-geo',
+    index: '08',
+    title: 'AEO, GEO & AI Search Optimization',
+    description:
+      'Structuring answer-first content, entity signals, and topical authority so brands earn visibility across answer engines and generative AI search.',
+    accent: 'violet',
+    items: [
+      'Answer Engine Optimization',
+      'Generative Engine Optimization',
+      'AI search visibility',
+      'Answer-first content',
+      'Structured information',
+      'Entity and topical relevance',
+    ],
+  },
+];
+
+/**
+ * Configurable SEO Tools & Technology Stack ("Tools of My Trade").
+ * Set `enabled: false` on any tool to hide it, or add/edit entries without touching UI components.
+ */
+export const seoToolsStackData: SeoToolCategory[] = [
+  {
+    id: 'stack-analytics',
+    index: '01',
+    title: 'Search Analytics & Performance',
+    description:
+      'Monitoring indexing health, organic search impressions, user attribution, tag tracking, and Core Web Vitals performance.',
+    tools: [
+      {
+        id: 'tool-gsc',
+        name: 'Google Search Console',
+        logoSrc: '/assets/tools/googlesearchconsole-color.svg',
+        description: 'Indexing coverage, query clicks, impressions, and technical alerts.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-ga4',
+        name: 'Google Analytics 4',
+        logoSrc: '/assets/tools/googleanalytics-color.svg',
+        description: 'Organic session behavior, attribution, and conversion tracking.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-gtm',
+        name: 'Google Tag Manager',
+        logoSrc: '/assets/tools/googletagmanager-color.svg',
+        description: 'Event tag deployment and conversion measurement governance.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-looker',
+        name: 'Google Looker Studio',
+        logoSrc: '/assets/tools/looker.svg',
+        description: 'Executive SEO reporting dashboards and KPI visualization.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-psi',
+        name: 'Google PageSpeed Insights',
+        logoSrc: '/assets/tools/pagespeedinsights.svg',
+        description: 'Core Web Vitals diagnostics and page loading optimization.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+    ],
+  },
+  {
+    id: 'stack-research',
+    index: '02',
+    title: 'SEO Research & Competitive Intelligence',
+    description:
+      'Uncovering keyword opportunities, domain authority gaps, competitor backlink profiles, and ranking movements.',
+    tools: [
+      {
+        id: 'tool-semrush',
+        name: 'SEMrush',
+        logoSrc: '/assets/tools/semrush.svg',
+        description: 'Keyword gap research, domain audits, and SERP tracking.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-ahrefs',
+        name: 'Ahrefs',
+        logoSrc: '/assets/tools/ahrefs.svg',
+        description: 'Backlink profile intelligence, content gaps, and link audits.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-moz',
+        name: 'Moz',
+        logoSrc: '/assets/tools/moz.svg',
+        description: 'Domain authority checks, keyword metrics, and link research.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+    ],
+  },
+  {
+    id: 'stack-technical',
+    index: '03',
+    title: 'Technical SEO & Audit Tools',
+    description:
+      'Crawling site structures, validating structured data markup, and resolving technical indexation barriers.',
+    tools: [
+      {
+        id: 'tool-screaming-frog',
+        name: 'Screaming Frog SEO Spider',
+        logoSrc: '/assets/tools/screamingfrog.svg',
+        description: 'Full-site crawls for redirects, canonicals, headings, and status codes.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-psi-tech',
+        name: 'Google PageSpeed Insights',
+        logoSrc: '/assets/tools/pagespeedinsights.svg',
+        description: 'Lab and field Core Web Vitals performance auditing.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-rich-results',
+        name: 'Google Rich Results Test',
+        logoSrc: '/assets/tools/richresults.svg',
+        description: 'Validating eligible structured data for Google rich snippets.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-schema-validator',
+        name: 'Schema Markup Validator',
+        logoSrc: '/assets/tools/schemamarkup.svg',
+        description: 'Testing JSON-LD and Schema.org entity syntax across pages.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+    ],
+  },
+  {
+    id: 'stack-cms',
+    index: '04',
+    title: 'CMS & SEO Optimization',
+    description:
+      'Managing on-page metadata, XML sitemaps, schema configuration, and commercial page structures inside production CMS platforms.',
+    tools: [
+      {
+        id: 'tool-wordpress',
+        name: 'WordPress',
+        logoSrc: '/assets/tools/wordpress.svg',
+        description: 'SEO-ready website architecture, service hubs, and landing pages.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-yoast',
+        name: 'Yoast SEO',
+        logoSrc: '/assets/tools/yoast.svg',
+        description: 'On-page metadata, readability, and XML sitemap governance.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-rankmath',
+        name: 'Rank Math',
+        logoSrc: '/assets/tools/rankmath.svg',
+        description: 'Technical SEO controls, schema templates, and redirection rules.',
+        verifiedInPortfolio: true,
+        enabled: true,
+      },
+      {
+        id: 'tool-shopify',
+        name: 'Shopify',
+        logoSrc: '/assets/tools/shopify.svg',
+        description: 'E-commerce collection, product page, and catalog SEO structure.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+    ],
+  },
+  {
+    id: 'stack-productivity',
+    index: '05',
+    title: 'Productivity & Reporting',
+    description:
+      'Building keyword mapping workbooks, content calendars, audit documentation, stakeholder decks, and team workflows.',
+    tools: [
+      {
+        id: 'tool-excel',
+        name: 'Microsoft Excel',
+        logoSrc: '/assets/tools/microsoftexcel.svg',
+        description: 'Large keyword clustering, crawl exports, and SEO data analysis.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-word',
+        name: 'Microsoft Word',
+        logoSrc: '/assets/tools/microsoftword.svg',
+        description: 'Content briefs, editorial guidelines, and audit deliverables.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-powerpoint',
+        name: 'Microsoft PowerPoint',
+        logoSrc: '/assets/tools/microsoftpowerpoint.svg',
+        description: 'Monthly SEO strategy decks and stakeholder presentations.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-outlook',
+        name: 'Microsoft Outlook',
+        logoSrc: '/assets/tools/microsoftoutlook.svg',
+        description: 'Client communication, outreach coordination, and sprint scheduling.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-gsheets',
+        name: 'Google Sheets',
+        logoSrc: '/assets/tools/googlesheets.svg',
+        description: 'Collaborative keyword maps, content calendars, and KPI trackers.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+      {
+        id: 'tool-gdocs',
+        name: 'Google Docs',
+        logoSrc: '/assets/tools/googledocs.svg',
+        description: 'Shared SEO content briefs, SOPs, and editorial reviews.',
+        verifiedInPortfolio: false,
+        enabled: true,
+      },
+    ],
   },
 ];
 
@@ -1875,9 +2242,9 @@ export const socialLinksData: SocialLinkConfig[] = [
   {
     id: 'social-linkedin',
     platform: 'LinkedIn',
-    handleOrLabel: 'linkedin.com/in/fakhar-hafeez (Configure exact URL)',
-    url: '',
-    placeholderNote: 'Add your verified LinkedIn profile URL in src/data/portfolioData.ts',
+    handleOrLabel: 'linkedin.com/in/engr-fakhar-hafeez',
+    url: 'https://www.linkedin.com/in/engr-fakhar-hafeez/',
+    placeholderNote: 'Verified LinkedIn profile URL',
   },
   {
     id: 'social-github',
